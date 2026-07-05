@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Explorando el Universo</title>
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #05050a;
+            font-family: 'Century Gothic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #ffffff;
+        }
+
+    
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            background: linear-sizing, #0a0a16;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+    
+        .superior {
+            background: linear-gradient(135deg, #123c4d, #0f101d, #018d94);
+            text-align: center;
+            padding: 50px 20px;
+            border-bottom: 2px solid #3a3d52;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0);
+        }
+
+        .superior h1 {
+            font-size: 62px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+
+        .superior p {
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: #cbe2da;
+        }
+
+    
+        .main-content {
+            display: flex;
+            flex: 1;
+            background: radial-gradient(circle at center, #0c0d21 0%, #05050b 100%);
+        }
+
+
+        .sidebar {
+            width: 220px;
+            background: linear-gradient(180deg, #0f1123, #080914);
+            min-height: 500px;
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .opciones {
+            list-style: none;
+        }
+
+        .opciones li {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .opciones li a {
+            color: #d1d5db;
+            text-decoration: none;
+            padding: 18px 20px;
+            display: block;
+            font-size: 14px;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .opciones li a:hover {
+            background: linear-gradient(90deg, #1e1e38, #0f1123);
+            color: #00ffcc;
+            padding-left: 25px;
+        }
+
+
+        .cuerpo {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            padding: 40px;
+            flex-wrap: wrap;
+        }
+
+
+        .caja {
+            background: rgba(255, 255, 255, 0.03);
+            width: 310px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding-bottom: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .caja:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 242, 254, 0.15);
+            border-color: rgba(0, 242, 254, 0.3);
+        }
+
+        .img-container {
+            width: 100%;
+            height: 190px;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .caja:hover .img-container img {
+            transform: scale(1.05);
+        }
+
+
+        .subtitulo-card {
+            color: #00f2fe;
+            font-size: 19px;
+            margin: 22px 15px 12px 15px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+    
+        .contenido-card {
+            padding: 0 22px;
+            font-size: 13px;
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 22px;
+            flex-grow: 1;
+        }
+
+
+        .botón {
+            padding: 11px 26px;
+            color: #05050a;
+   
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%); 
+            border: none;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
+        }
+
+        .botón:hover {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 242, 254, 0.5);
+        }
+
+
+        .pie {
+            background: #05060f;
+            color: #64748b;
+            text-align: center;
+            padding: 18px 20px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header class="superior">
+            <h1>Explorando el Universo</h1>
+            <p>Descubre algunas de las maravillas más impresionantes del cosmos.</p>
+        </header>
+
+        <div class="main-content">
+            
+
+            <nav class="sidebar">
+                <ul class="opciones">
+                    <li><a href="#" style="background-color:#018d94">Inicio</a></li>
+                    <li><a href="#">Galaxias</a></li>
+                    <li><a href="#">Estrellas</a></li>
+                    <li><a href="#">Exoplanetas</a></li>
+                    <li><a href="#">Más...</a></li>
+                </ul>
+            </nav>
+
+            <section class="cuerpo">
+                
+                <div class="caja">
+                    <div class="img-container">
+                        <img src="imagenes universo/nebulosa.png" alt="Nebulosas">
+                    </div>
+                    <h3 class="subtitulo-card">Nebulosas</h3>
+                    <p class="contenido-card">Enormes nubes de polvo y gas en el espacio interestelar, que actúan como viveros estelares donde nacen <br> nuevas estrellas.</p>
+                    <button class="botón">Explorar</button>
+                </div>
+
+                <div class="caja">
+                    <div class="img-container">
+                        <img src="imagenes universo/agujero negro.png" alt="Agujeros Negros">
+                    </div>
+                    <h3 class="subtitulo-card">Agujeros Negros</h3>
+                    <p class="contenido-card">Entidades cósmicas con campos gravitatorios tan intensos que nada, ni siquiera la luz, puede escapar <br> a su alcance.</p>
+                    <button class="botón">Explorar</button>
+                </div>
+
+                <div class="caja">
+                    <div class="img-container">
+                        <img src="imagenes universo/exoplaneta.png" alt="Exoplanetas">
+                    </div>
+                    <h3 class="subtitulo-card">Exoplanetas</h3>
+                    <p class="contenido-card">Fascinantes mundos alienígenas que orbitan estrellas distantes fuera de nuestro sistema solar, en busca de señales de vida potencial.</p>
+                    <button class="botón">Explorar</button>
+                </div>
+
+            </section>
+        </div>
+        <footer class="pie">
+            Programación Web (6°B) | Estudiantes: Gutiérrez Eduardo, Juárez Anguello, Pérez Ángel | Universidad República de México
+        </footer>
+
+    </div>
+
+</body>
+</html>
